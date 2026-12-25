@@ -51,3 +51,13 @@ Spelers: 2       Tijd: 20 min
 *Carcassone*
 Simpele tile placement spel. Probeer grote wegen en/of steden te maken om veel punten te verdienen.
 Spelers: 2-5 		Tijd: 35 min +-
+
+----
+
+Pokemon wie ben ik
+
+Hitster bingo
+
+30 sec
+
+Dix it

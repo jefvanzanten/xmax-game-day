@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="red" cx="33%" cy="26%" r="70%">
+      <stop stop-color="#ffb597"/><stop offset=".26" stop-color="#d71e19"/><stop offset=".85" stop-color="#850210"/><stop offset="1" stop-color="#45010a"/>
+    </radialGradient>
+    <g id="pine" stroke-linecap="round">
+      <path stroke="#976121" stroke-width="3" d="M0 0H92"/>
+      <path stroke="#639039" stroke-width="3" d="M0 0l32 21M10 0l32 18M20 0l31 20M30 0l32 18M44 0l30 19M55 0l28 15M64 0l29 12M73 0l26 7M80 0l25 1"/>
+      <path stroke="#b6b445" d="M3 0l35 16M14 0l34 13M25 0l32 14M37 0l31 15M50 0l27 12M64 0l24 8M75 0l25 4"/>
+    </g>
+    <g id="branch"><use href="#pine"/><use href="#pine" transform="scale(1 -1)"/></g>
+  </defs>
+  <use href="#branch" transform="rotate(12)"/>
+  <use href="#branch" transform="rotate(81)"/>
+  <use href="#branch" transform="rotate(43) scale(.67)"/>
+  <path stroke="#ffd66b" stroke-width="2" d="M49 19v27"/>
+  <rect x="43" y="41" width="12" height="8" rx="2" fill="#d99e35"/>
+  <circle cx="49" cy="69" r="23" fill="url(#red)"/>
+  <path stroke="#ffe49a" fill="none" stroke-width="1.7" d="M49 53v32M35 61l28 16M35 77l28-16M44 57l5 5 5-5M44 81l5-5 5 5M36 67l7-1-2-7M57 79l-2-7 7-1M36 71l7 1-2 7M57 59l-2 7 7 1"/>
+</svg>

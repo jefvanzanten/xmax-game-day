@@ -1,10 +1,10 @@
 # Game tags en spelcatalogus
 
-Voorstel: behoud [games/index.json](../games/index.json) als één statische catalogus. Voeg aan elk spel een veld `tags` toe. Zo kan de spelkiezer met één bestand alle spellen groeperen en filteren. De spelregels, scenario’s en afbeeldingen blijven in `games/<id>/` en hoeven pas bij het openen van een spel geladen te worden.
+[games/index.json](../games/index.json) bevat de statische catalogus, inclusief de tag-ID’s per spel. [games/tags.json](../games/tags.json) koppelt die ID’s aan Nederlandse labels. Zo kan de spelkiezer met één bestand alle spellen groeperen en filteren. De spelregels, scenario’s en afbeeldingen blijven in `games/<id>/` en hoeven pas bij het openen van een spel geladen te worden.
 
-## JSON-blauwdruk
+## Catalogus
 
-Verkort voorbeeld van de bestaande array. Alleen `tags` is nieuw; de overige velden zoals `beelden`, `bronnen`, `handleiding` en `video` blijven behouden.
+Verkort voorbeeld zonder `beelden`, `bronnen`, `handleiding` en `video`:
 
 ```json
 [
@@ -22,12 +22,12 @@ Verkort voorbeeld van de bestaande array. Alleen `tags` is nieuw; de overige vel
 ```
 
 - `id` is uniek en stabiel. Een evenement verwijst naar dit ID, niet naar de titel of de positie in de array.
-- `categorie` bepaalt onder welke kop het spel verschijnt. Gebruik één van de vijf koppen uit de [spellenlijst](list-of-games.md). De huidige JSON gebruikt nog deels de oude indeling.
+- `categorie` bepaalt onder welke kop het spel verschijnt. Gebruik één van de vijf koppen uit de [spellenlijst](list-of-games.md).
 - `tags` bevat unieke ID’s uit de tabel hieronder. Gebruik `[]` als er nog geen tags zijn toegekend. De volgorde heeft geen betekenis.
 - Filter spelersaantal en speelduur rechtstreeks op `spelers` en `minuten`. Voor vier spelers geldt bijvoorbeeld `spelers.min <= 4 && 4 <= spelers.max`. Een tag `4-spelers` is dus niet nodig.
 - Bestandspaden zijn relatief aan `games/`. Bewaar veranderlijke gegevens zoals bezetting en scores bij het evenement, niet in de catalogus.
 
-## Voorgestelde tags
+## Tagdefinities
 
 Gebruik in JSON de vaste ID in kleine letters met koppeltekens. Het label mag later wijzigen zonder de spellen aan te passen.
 
@@ -48,38 +48,6 @@ Gebruik in JSON de vaste ID in kleine letters met koppeltekens. Het label mag la
 | `tijdsdruk` | Tijdsdruk | Een timer of de snelheid van andere spelers beperkt de bedenktijd. |
 | `woorden` | Woorden | Spelers zoeken, omschrijven of raden woorden en namen. |
 
-## Eerste toewijzing per spel
+## Tags onderhouden
 
-Voorstel voor de bestaande spel-ID’s. Na invoering is `games/index.json` de bron voor de toewijzingen en kan deze tabel vervallen.
-
-| Spel-ID | Tags |
-| --- | --- |
-| `hielenlikkers` | `bluffen` |
-| `happy-little-dinosaurs` | `handbeheer` |
-| `king-of-tokyo-duel` | `dobbelstenen`, `gevechten` |
-| `duel-for-middle-earth` | `gebiedscontrole` |
-| `cardia` | `handbeheer` |
-| `soulaween` | `patronen` |
-| `unmatched-houdini-vs-the-genie` | `gevechten`, `handbeheer` |
-| `quick-stop` | `woorden`, `tijdsdruk` |
-| `magical-athlete` | `racen`, `dobbelstenen` |
-| `cards-against-humanity` | `creativiteit`, `handbeheer` |
-| `hitster-bingo` | `muziek` |
-| `30-seconds` | `teams`, `woorden`, `tijdsdruk` |
-| `pokemon-wie-ben-ik` | `deductie` |
-| `carcassonne` | `tegels-leggen`, `gebiedscontrole` |
-| `dixit` | `creativiteit` |
-| `king-of-tokyo` | `dobbelstenen`, `gevechten` |
-
-## Wanneer meerdere JSON-bestanden?
-
-Als de interface eigen labels voor filters nodig heeft, zet dan alleen de vertaling van ID naar label in `games/tags.json`. Bijvoorbeeld:
-
-```json
-{
-  "tegels-leggen": "Tegels leggen",
-  "gebiedscontrole": "Gebiedscontrole"
-}
-```
-
-Een aparte `games/<id>/data.json` per spel is pas zinvol als je de spellen liever per map beheert. Genereer in dat geval `games/index.json` bij het bouwen van de app uit die bestanden. Zo hoeft de spelkiezer niet elk bestand apart op te vragen en onderhoud je dezelfde gegevens niet op twee plaatsen.
+Voeg een nieuwe tag eerst toe aan `games/tags.json` en beschrijf hierboven wanneer die van toepassing is. Wijs de tag daarna toe in `games/index.json`.

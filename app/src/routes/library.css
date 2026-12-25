@@ -1,0 +1,206 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #ffda80;
+  font: 700 1rem 'Lora', Georgia, serif;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #07503c, #003325 55%, #001d15) fixed;
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: url('/grain.svg');
+    mix-blend-mode: soft-light;
+    opacity: .65;
+  }
+}
+
+main {
+  position: relative;
+  max-width: 80rem;
+  margin: auto;
+  padding: 1rem clamp(.5rem, 2.4vw, 2rem) 3rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+header {
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(21vw, 12rem);
+    aspect-ratio: 1;
+    background: url('/sprig.svg') center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  &::after { left: auto; right: 0; transform: scaleX(-1); }
+}
+
+h1, h2, h3 { margin: 0; }
+
+h1 {
+  font-size: clamp(2rem, 10vw, 4rem);
+  line-height: 1.15;
+  background: linear-gradient(#fff6c1 10%, #ffc04a 60%, #ffe6a1 80%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px #784109) drop-shadow(0 3px 2px #000);
+}
+
+.flourish, h2 {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  text-shadow: 0 2px 3px #000;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #a9731c, #ffe79a, #d69a30);
+    box-shadow: 0 2px 3px #00140d;
+  }
+}
+
+.flourish {
+  width: min(45vw, 18rem);
+  margin: .45rem auto 1rem;
+  filter: drop-shadow(0 2px 2px #000);
+
+  i {
+    width: .68rem;
+    height: .68rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, #fff, #eb1711 25%, #750000 75%);
+    box-shadow: -.38rem .48rem #b80706, .38rem .48rem #b80706;
+    transform: translateY(-.25rem);
+  }
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  width: min(78vw, 22rem);
+  min-width: 0;
+  padding: 2px;
+  margin: auto;
+  border: 2px solid #ffcf5d;
+  border-radius: 3rem;
+  background: linear-gradient(#380509, #630e14);
+  box-shadow: inset 0 2px 6px #180001, 0 4px 6px #00130c;
+
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    font-size: clamp(.95rem, 4.3vw, 1.3rem);
+    border-radius: inherit;
+    color: #f0c699;
+
+    &:has(:checked) {
+      color: #fff7da;
+      background: linear-gradient(#cd151d, #8b0009);
+      box-shadow: inset 0 0 0 2px #ffd65a, inset 0 3px 4px #ff8571, 0 2px 5px #1c0000;
+    }
+
+    &:has(:focus-visible) { outline: 3px solid white; outline-offset: 4px; }
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+h2 {
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  margin: .65em .6em .44em;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (min-width: 42rem) {
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 1rem;
+  }
+}
+
+li {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  min-width: 0;
+  padding: clamp(.5rem, 2.4vw, .85rem);
+  background: radial-gradient(#fff9eb, #f8e6c6);
+  color: #22130f;
+  border-radius: 1rem;
+  border: 2px solid #ffe4a3;
+  box-shadow: inset 0 0 0 2px #fff3d4, inset 0 0 0 3px #bc821d, 0 4px 6px #00140e;
+
+  @media (min-width: 42rem) { padding: 1rem; }
+
+  img {
+    width: 100%;
+    height: clamp(6.5rem, 33vw, 11rem);
+    object-fit: contain;
+    mix-blend-mode: darken;
+    filter: drop-shadow(0 3px 3px #49290545);
+  }
+
+  h3 {
+    font-size: clamp(.94rem, 4vw, 1.2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(.7rem, 3vw, .91rem);
+  margin: auto 0 .25rem;
+
+  > span {
+    display: flex;
+    align-items: center;
+    gap: .36em;
+    white-space: nowrap;
+    padding-inline: clamp(.25em, 2vw - .1rem, .62em);
+
+    & + span { border-left: 1px solid #ab7316; }
+  }
+
+  svg { height: 1.09em; color: #990912; }
+}
+
+@media (forced-colors: active) {
+  h1 { color: CanvasText; }
+  label:has(:checked) { border: 2px solid Highlight; }
+}

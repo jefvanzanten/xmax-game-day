@@ -3,6 +3,7 @@
     "id": "hielenlikkers",
     "titel": "Hielenlikkers",
     "categorie": "Kaartspellen",
+    "tags": ["bluffen"],
     "spelers": {
       "min": 2,
       "max": 5
@@ -43,7 +44,8 @@
   {
     "id": "king-of-tokyo",
     "titel": "King of Tokyo",
-    "categorie": "Twee spelers",
+    "categorie": "Bordspellen",
+    "tags": ["dobbelstenen", "gevechten"],
     "spelers": {
       "min": 2,
       "max": 2
@@ -84,7 +86,8 @@
   {
     "id": "king-of-tokyo-duel",
     "titel": "King of Tokyo Duel",
-    "categorie": "Twee spelers",
+    "categorie": "Duelspellen",
+    "tags": ["dobbelstenen", "gevechten"],
     "spelers": {
       "min": 2,
       "max": 2
@@ -124,7 +127,8 @@
   {
     "id": "duel-for-middle-earth",
     "titel": "The Lord of the Rings: Duel for Middle-earth",
-    "categorie": "Twee spelers",
+    "categorie": "Duelspellen",
+    "tags": ["gebiedscontrole"],
     "spelers": {
       "min": 2,
       "max": 2
@@ -163,7 +167,8 @@
   {
     "id": "cardia",
     "titel": "Cardia",
-    "categorie": "Twee spelers",
+    "categorie": "Duelspellen",
+    "tags": ["handbeheer"],
     "spelers": {
       "min": 2,
       "max": 2
@@ -205,7 +210,8 @@
   {
     "id": "soulaween",
     "titel": "Soulaween",
-    "categorie": "Twee spelers",
+    "categorie": "Duelspellen",
+    "tags": ["patronen"],
     "spelers": {
       "min": 2,
       "max": 2
@@ -245,6 +251,7 @@
     "id": "quick-stop",
     "titel": "Quick Stop",
     "categorie": "Partyspellen",
+    "tags": ["woorden", "tijdsdruk"],
     "spelers": {
       "min": 2,
       "max": 7
@@ -286,6 +293,7 @@
     "id": "magical-athlete",
     "titel": "Magical Athlete",
     "categorie": "Partyspellen",
+    "tags": ["racen", "dobbelstenen"],
     "spelers": {
       "min": 2,
       "max": 6
@@ -330,6 +338,7 @@
     "id": "cards-against-humanity",
     "titel": "Cards Against Humanity",
     "categorie": "Partyspellen",
+    "tags": ["creativiteit", "handbeheer"],
     "spelers": {
       "min": 4,
       "max": 30
@@ -374,7 +383,8 @@
   {
     "id": "happy-little-dinosaurs",
     "titel": "Happy Little Dinosaurs",
-    "categorie": "Partyspellen",
+    "categorie": "Kaartspellen",
+    "tags": ["handbeheer"],
     "spelers": {
       "min": 2,
       "max": 4
@@ -417,7 +427,8 @@
   {
     "id": "unmatched-houdini-vs-the-genie",
     "titel": "Unmatched: Houdini vs. The Genie",
-    "categorie": "Bordspellen",
+    "categorie": "Duelspellen",
+    "tags": ["gevechten", "handbeheer"],
     "spelers": {
       "min": 2,
       "max": 2
@@ -458,6 +469,7 @@
     "id": "carcassonne",
     "titel": "Carcassonne",
     "categorie": "Familiespellen",
+    "tags": ["tegels-leggen", "gebiedscontrole"],
     "spelers": {
       "min": 2,
       "max": 5
@@ -498,7 +510,8 @@
   {
     "id": "pokemon-wie-ben-ik",
     "titel": "Pokémon Wie ben ik?",
-    "categorie": "Nog in te delen",
+    "categorie": "Partyspellen",
+    "tags": ["deductie"],
     "spelers": {
       "min": 2,
       "max": 2
@@ -535,7 +548,8 @@
   {
     "id": "hitster-bingo",
     "titel": "Hitster Bingo",
-    "categorie": "Nog in te delen",
+    "categorie": "Partyspellen",
+    "tags": ["muziek"],
     "spelers": {
       "min": 2,
       "max": 10
@@ -572,7 +586,8 @@
   {
     "id": "30-seconds",
     "titel": "30 Seconds",
-    "categorie": "Nog in te delen",
+    "categorie": "Partyspellen",
+    "tags": ["teams", "woorden", "tijdsdruk"],
     "spelers": {
       "min": 3,
       "max": 24
@@ -609,7 +624,8 @@
   {
     "id": "dixit",
     "titel": "Dixit",
-    "categorie": "Nog in te delen",
+    "categorie": "Familiespellen",
+    "tags": ["creativiteit"],
     "spelers": {
       "min": 3,
       "max": 8
